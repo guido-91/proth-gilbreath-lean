@@ -7,7 +7,9 @@ C₁ = 17 and a repaired Lemma 5.7). It also contains a verified reduction of
 Gilbreath's conjecture to one explicit hypothesis on the primes: that the
 two-valued ({0, d}, d ≥ 2) windows of length k in the array of halved prime gaps
 number O(s²/2^k). The hypothesis holds numerically up to 10⁸ with a wide margin.
-It remains open, blocked by the parity barrier of sieve methods.
+It remains open: even its simplest case would require
+control of primes in intervals shorter than √x, beyond what the Riemann
+Hypothesis gives. The project is closed (December 2026).
 
 ## Qué demuestra
 
@@ -89,18 +91,49 @@ El bloque récord hasta 2·10⁹ está en la fila 55 (12 doses y 18 ceros, colum
 La cantidad de ventanas bivaluadas de largo k es ≈ C·s·2^(−k), con C entre 12 y 13
 para s = 10⁷ y 5·10⁷.
 
-## Qué es nuevo
+## Qué es nuevo y qué no
 
-La absorción lineal está implícita en el Lema 3.13 del artículo (torres alcanzadas).
-El argumento en el modelo aleatorio corresponde a su Lema 3.11 y su Teorema 1.3.
+La matemática de fondo es de Chase, Hunter y Tao. La absorción lineal está implícita
+en el Lema 3.13 del artículo (torres alcanzadas); el paso unitario es su Lema 3.11;
+el argumento en el modelo aleatorio es su Teorema 1.3. Las reducciones de las
+Partes 13 a 17 son reformulaciones verificadas de la misma idea: dejan una hipótesis
+más limpia, no más fácil. Los lemas de las filas 0 a 2 y la identidad de paridad son
+elementales.
+
 Lo propio de este trabajo:
 
-- la formalización completa del Teorema 1.6, con la reparación del Lema 5.7;
-- el intercambio explícito «condición (iii) a toda profundidad ⇒ costo lineal ⇒ la
-  condición (i) desaparece»;
-- la cadena de reducciones verificada hasta la forma de densidad;
-- la identidad de paridad con los primos módulo 4;
-- las mediciones hasta 10⁸.
+- la verificación formal completa del Teorema 1.6, sin `sorry`, con C₁ = 17 explícita;
+- un hueco en el enunciado del Lema 5.7 (la cota j_l(p) ≤ j_l(p′) no se sigue de la
+  prueba), reparado con |j_l(p′) − j_l(p)| ≤ L, y varias erratas;
+- un ejemplo verificado que cumple todas las hipótesis del criterio;
+- la cadena de reducciones verificada, que elimina la condición (i);
+- mediciones de bloques bivaluados, densidad y fila de colapso hasta 2·10⁹.
+
+## Estado final (diciembre de 2026)
+
+El proyecto está cerrado. La conjetura queda reducida, con todo verificado, a una
+cota para los bloques bivaluados del triángulo de semihuecos. Esa cota no está al
+alcance de los métodos actuales:
+
+- **Alcanza con una cota polinomial.** La reducción pide B_s·(H_s − 1) ≤ s − 1.
+  Como H_s ≤ s^0,525 (Baker–Harman–Pintz), bastaría con bloques de largo ≤ s^0,47.
+- **Aun así exige controlar primos en intervalos más cortos que √x.** Por la
+  identidad de paridad, un bloque con d par obliga a que los restos módulo 4 de los
+  primos sean periódicos a lo largo del bloque. Ya el caso más simple (una racha de
+  primos consecutivos en la misma clase) requiere primos de las dos clases en todo
+  intervalo [x, x + x^θ] con θ < 1/2. Ni la Hipótesis de Riemann da eso (θ = 1/2 + ε).
+- **La forma de la conjetura lo impone.** Una perturbación cerca del primo p_n
+  llega a la primera columna en la fila n; la conjetura pide que todas se absorban
+  antes. Es una afirmación sobre la distribución local de los primos en todas
+  partes. Los resultados conocidos son en promedio («casi todo x»), de existencia
+  («infinitas veces») o cotas de brechas, y ninguno alcanza.
+- **La admisibilidad tiene techo.** Las congruencias módulo primos chicos permiten
+  bloques de la fila 1 de largo ~4H (13 para H = 5, 82 para H = 21), mientras que el
+  récord real de esa fila es 11 desde el primo 541 hasta 2·10⁹.
+
+Si aparece una idea nueva sobre los primos, el repositorio se puede retomar desde
+`gilbreath_of_local_absorption` (Parte 17), que es la forma más localizada de la
+hipótesis.
 
 ## Créditos
 
@@ -108,3 +141,7 @@ Guido coordinó el proyecto. La formalización y la verificación las hizo Claud
 (Anthropic); la bibliografía, el laboratorio a gran escala y las propuestas de las
 Partes 11, 12 y 14 son de Gemini (Google). Referencia principal: Z. Chase, Z. Hunter
 y T. Tao, arXiv:2607.08712 (2026).
+
+## Licencia
+
+Apache 2.0 (ver `LICENSE`), la misma que Mathlib.
