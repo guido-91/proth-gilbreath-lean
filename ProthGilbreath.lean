@@ -15,6 +15,7 @@ import ProthGilbreath.Absorcion
 import ProthGilbreath.PasoUnitario
 import ProthGilbreath.ConjeturaX
 import ProthGilbreath.Densidad
+import ProthGilbreath.AbsorcionLocal
 
 /-
 ╔══════════════════════════════════════════════════════════════════════════╗
@@ -40,6 +41,7 @@ import ProthGilbreath.Densidad
     Parte 14. Paso unitario y separación (Lema 3.11 de CHT; propuesta de Gemini)
     Parte 15. Conjetura X: puente, fila 0 y paridad módulo 4
     Parte 16. El teorema que falta: densidad de bloques bivaluados
+    Parte 17. Absorción lineal local: la hipótesis sólo en las filas de arriba
 
   Estado: SIN `sorry`. Todo el archivo está demostrado, incluido el
   Teorema 1.6 de Chase–Hunter–Tao (`cht_deterministic_criterion`, Parte 7.11,
@@ -61,8 +63,7 @@ import ProthGilbreath.Densidad
 
   Uso: en la carpeta del proyecto, `lake build` (o `compilar.bat`) compila
   los módulos de `ProthGilbreath/` y este archivo raíz. En VS Code, abrir la
-  carpeta del proyecto con la extensión oficial de Lean 4. El mismo contenido
-  en un solo archivo está en `ProthGilbreath_unificado.lean`.
+  carpeta del proyecto con la extensión oficial de Lean 4.
 -/
 
 /-!
@@ -84,6 +85,7 @@ import ProthGilbreath.Densidad
     PasoUnitario
     ConjeturaX
     Densidad
+    AbsorcionLocal
   Este archivo raíz importa todos y contiene la auditoría de axiomas.
 -/
 
@@ -132,6 +134,8 @@ namespace ProthGilbreath
 #print axioms even_twoValued_block_parity
 #print axioms twoValuedBlockBound_of_density
 #print axioms gilbreath_of_block_density
+#print axioms linear_absorption_local
+#print axioms gilbreath_of_local_absorption
 #print axioms halfGaps_row0_twoValued_bound_log
 #print axioms halfGaps_row2_zero_run_dvd
 #print axioms noLargeInitialValues_iff_clusteredExcess_nil

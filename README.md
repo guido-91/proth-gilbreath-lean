@@ -23,6 +23,9 @@ It remains open, blocked by the parity barrier of sieve methods.
    - `gilbreath_of_size_and_X`: cota de tamaño + B_s ≤ C·log₂ s.
    - `gilbreath_of_block_density`: ventanas bivaluadas de largo k ≤ C·s^e·(Q/R)^k
      + tamaño + tramo finito. Es la forma más concreta del teorema que falta.
+   - `gilbreath_of_local_absorption`: la cota de bloques pedida solo en las filas
+     i ≤ B·(H − 1) (`linear_absorption_local`). Hasta 10⁸ esa franja llega a la
+     fila 2.725 de un triángulo de ~5,8 millones de filas.
 4. **Resultados sin hipótesis sobre los primos:**
    - filas 0, 1 y 2: bloques ⇒ primos en progresión aritmética ⇒ primorial;
    - identidad de paridad con los primos módulo 4 (`arr_halfGaps_mod_two`);
@@ -58,6 +61,7 @@ principales: todos dependen solo de `propext`, `Classical.choice` y `Quot.sound`
 | `ProthGilbreath/PasoUnitario.lean` | Parte 14: paso unitario (Lema 3.11 de CHT) |
 | `ProthGilbreath/ConjeturaX.lean` | Parte 15: puente, fila 0, paridad módulo 4 |
 | `ProthGilbreath/Densidad.lean` | Parte 16: densidad de bloques, el teorema que falta |
+| `ProthGilbreath/AbsorcionLocal.lean` | Parte 17: absorción local, la hipótesis solo en las filas de arriba |
 | `laboratorio/*.py` | Scripts de laboratorio (Python 3 + NumPy) |
 
 Los scripts de `laboratorio/` se corren desde esa carpeta:
