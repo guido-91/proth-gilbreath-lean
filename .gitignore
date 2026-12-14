@@ -1,0 +1,12 @@
+# Lista blanca: solo se sube lo esencial del proyecto.
+/*
+!/.gitignore
+!/README.md
+!/ProthGilbreath.lean
+!/ProthGilbreath/
+!/lakefile.toml
+!/lean-toolchain
+!/lake-manifest.json
+!/laboratorio/
+/laboratorio/*
+!/laboratorio/*.py
