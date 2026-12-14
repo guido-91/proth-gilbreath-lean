@@ -62,7 +62,7 @@ principales: todos dependen solo de `propext`, `Classical.choice` y `Quot.sound`
 | `ProthGilbreath/ConjeturaX.lean` | Parte 15: puente, fila 0, paridad módulo 4 |
 | `ProthGilbreath/Densidad.lean` | Parte 16: densidad de bloques, el teorema que falta |
 | `ProthGilbreath/AbsorcionLocal.lean` | Parte 17: absorción local, la hipótesis solo en las filas de arriba |
-| `laboratorio/*.py` | Scripts de laboratorio (Python 3 + NumPy) |
+| `laboratorio/*.py` | Scripts de laboratorio (Python 3 + NumPy; los de gran escala, también gcc) |
 
 Los scripts de `laboratorio/` se corren desde esa carpeta:
 
@@ -71,15 +71,23 @@ Los scripts de `laboratorio/` se corren desde esa carpeta:
 - `testcrit.py`: contraste de `linear_absorption`;
 - `dens.py`, `dens2.py`, `dens3.py`: cota de densidad;
 - `lab3.py`, `lab3b.py`: absorción de picos y clústeres;
-- `lab_extension_prob_1e8.py` (de Gemini): probabilidad de extensión por fila.
+- `lab_extension_prob_1e8.py` (de Gemini): probabilidad de extensión por fila;
+- `lab_gran_escala_1e9.py` (de Gemini) y `verifica_gran_escala.py` (verificación independiente): datos hasta 2·10⁹. Requieren gcc.
 
 ## Datos
 
-| s (semihuecos) | H_s | B_s | B_s·(H_s − 1) |
-| --- | --- | --- | --- |
-| 1.000 | 17 | 12 | 192 |
-| 1.000.000 | 77 | 22 | 1.672 |
-| 5.761.453 (primos < 10⁸) | 110 | 25 | 2.725 |
+| s (semihuecos) | H_s | B_s | B_s·(H_s − 1) | Fila de colapso D_s |
+| --- | --- | --- | --- | --- |
+| 1.000 | 17 | 12 | 192 | |
+| 1.000.000 | 77 | 22 | 1.672 | |
+| 5.761.453 (primos < 10⁸) | 110 | 25 | 2.725 | 174 |
+| 50.847.532 (primos < 10⁹) | 141 | 30 | 4.200 | 247 |
+| 98.222.285 (primos < 2·10⁹) | 146 | 30 | 4.350 | 274 |
+
+El bloque récord hasta 2·10⁹ está en la fila 55 (12 doses y 18 ceros, columna
+49.829.830). La fila de colapso crece como ≈ 0,8·(ln s)², unas 1,75 veces H_s.
+La cantidad de ventanas bivaluadas de largo k es ≈ C·s·2^(−k), con C entre 12 y 13
+para s = 10⁷ y 5·10⁷.
 
 ## Qué es nuevo
 
